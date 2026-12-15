@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-031-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco0310",
+  "ontologySha256": "3575036af7802e007d4fb553cf5b3c9e426ff049b909c7a8e231e2d3f2208005",
+  "ontologyMetadataSha256": "070c0e5bc972d9c42fc569dfb3945495e26384a588e9073db50600c8a691e114",
+  "sdkTreeSha256": "c781a9ee43aed44ee0fcda8d50708d8f5b9546eb80dba7b3e4e276b90fd8f57c",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bfde6f54a835486791fa5c4b41aa6a8d07f282fdb1a496f7c1b7a43e42120598"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "691974765fd1bd5130f10e6c569723777cae2a6376e994775721f6961ea5462c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ac2efb3076febcb156f1a617b9e852c0ed8cac96e4ba319b28f7d5aa3a2e4671"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "b765088a22b5105d4ad2d62fff61f19996f205e68388974e75b43d7529befdbc"
+    },
+    {
+      "path": "sdk/ontology/actions/draftCorrespondence.ts",
+      "sha256": "e3919da201df3d90782a4a755585ebbbab6589f49ceebe08bd69d6fcbbb3d736"
+    },
+    {
+      "path": "sdk/ontology/actions/enrollTrainingCourse.ts",
+      "sha256": "bcc2e5bce0682f138d8d25b9a596545726c2b3fd75f14a109d402bec258b96d1"
+    },
+    {
+      "path": "sdk/ontology/actions/fileReadinessReport.ts",
+      "sha256": "6fd21b660422c9cf5bd8a12c2b245b762f5673d4d75251dd2dd7cfb42ada99f0"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEnlistedMember.ts",
+      "sha256": "813722a29f29e2ed48b15bc6a5e4f008f278d7be77fe72a67f9e678db8c399ff"
+    },
+    {
+      "path": "sdk/ontology/actions/submitLeaveRequest.ts",
+      "sha256": "85d68ecf48f00eb4266ff0db2339d2bd7fca774fc07823b6dbb4d8a858e7aa06"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "03bde8d1297d8af2a09dd6c96b94a24081c8e8e891ffb45688847511b453bd8a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d3bdebcce1f3ab0f241f1ed827f36a3d4a5fcfbc2f097dbe7a0740db2366e6ee"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "fde6d9e86b5edacf0ba2f759f2e4bcf1d0313c0aaef9e34de3bbaa2c552fd3d1"
+    },
+    {
+      "path": "sdk/ontology/objects/CorrespondenceRecord.ts",
+      "sha256": "b644f0c6eee2609beec011defa89e833c2f72bee4e503fcda90b8808e7a5cb06"
+    },
+    {
+      "path": "sdk/ontology/objects/EnlistedMember.ts",
+      "sha256": "e649aa4eb0fa5211dc254f0efdc7145bb8d9b76a3d59e42f45f119125e19fa93"
+    },
+    {
+      "path": "sdk/ontology/objects/LeaveRequest.ts",
+      "sha256": "995ce65e370cbb7d4f78b5657e55e130741744774f81316bac723130007c6827"
+    },
+    {
+      "path": "sdk/ontology/objects/ReadinessReport.ts",
+      "sha256": "fd25f8d9732a140adffb4a9a3f82ebea7d4047158bf4503c6bd5109b02ebcc15"
+    },
+    {
+      "path": "sdk/ontology/objects/TrainingSchedule.ts",
+      "sha256": "c60900ef4d0bce22fa383ebc7cdbde035b505b3121cf956f0301cbec4bbe0225"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

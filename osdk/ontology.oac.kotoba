@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-0310
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.enlistedadminsupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-0310")
+  (:iri-base "https://itonami.cloud/ns/enlisted-admin-support#")
+
+  (class :enlisted-admin-support/EnlistedMember
+    (:extends [:kotoba/Resource])
+    (:implements [:enlisted-admin-support/DomainGovernedArtifact])
+    (:primary-key :enlisted-admin-support/entityId)
+    (:required [:enlisted-admin-support/entityId :enlisted-admin-support/serviceNumber :enlisted-admin-support/rankCode :enlisted-admin-support/unitDesignation :enlisted-admin-support/enlistmentDate :enlisted-admin-support/activeDuty])
+    (:invariant "The actor must only transition through the compiled StateGraph states: intake -> advise -> govern -> decide -> commit or hold.")
+    (:meaning "Primary stateful actor managing the enlisted administrative workflow lifecycle."))
+
+  (class :enlisted-admin-support/TrainingSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:enlisted-admin-support/DomainGovernedArtifact])
+    (:primary-key :enlisted-admin-support/entityId)
+    (:required [:enlisted-admin-support/entityId :enlisted-admin-support/courseCode :enlisted-admin-support/courseName :enlisted-admin-support/startDatetime :enlisted-admin-support/endDatetime :enlisted-admin-support/enrollmentCount :enlisted-admin-support/capacityLimit])
+    (:invariant "The advisor must never directly commit actions; it only produces advisory output consumed by the governor node.")
+    (:meaning "Advisory node that evaluates incoming requests and produces recommendations for the governor."))
+
+  (class :enlisted-admin-support/ReadinessReport
+    (:extends [:kotoba/Resource])
+    (:implements [:enlisted-admin-support/DomainGovernedArtifact])
+    (:primary-key :enlisted-admin-support/entityId)
+    (:required [:enlisted-admin-support/entityId :enlisted-admin-support/reportDate :enlisted-admin-support/readinessScore :enlisted-admin-support/statusCategory :enlisted-admin-support/missingItemsCount :enlisted-admin-support/lastUpdated])
+    (:invariant "No action may bypass the governor; every state transition to :commit must pass through :govern -> :decide.")
+    (:meaning "Governance gate that decides whether to commit, hold, or request approval for an action."))
+
+  (class :enlisted-admin-support/CorrespondenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:enlisted-admin-support/DomainGovernedArtifact])
+    (:primary-key :enlisted-admin-support/entityId)
+    (:required [:enlisted-admin-support/entityId :enlisted-admin-support/documentType :enlisted-admin-support/subjectLine :enlisted-admin-support/draftedAt :enlisted-admin-support/filedAt :enlisted-admin-support/governorApproved])
+    (:invariant "The store must only support append operations; no mutation or deletion of existing records is permitted.")
+    (:meaning "Datomic-backed append-only event store using langchain-store for persistence."))
+
+  (class :enlisted-admin-support/LeaveRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:enlisted-admin-support/DomainGovernedArtifact])
+    (:primary-key :enlisted-admin-support/entityId)
+    (:required [:enlisted-admin-support/entityId :enlisted-admin-support/requestDate :enlisted-admin-support/startDate :enlisted-admin-support/endDate :enlisted-admin-support/leaveType :enlisted-admin-support/approvalStatus])
+    (:invariant "Every action must be attributable to a verified identity; unauthenticated requests must be rejected at intake.")
+    (:meaning "Identity verification and authentication layer for actors and enlisted members."))
+
+  (class :enlisted-admin-support/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:enlisted-admin-support/DomainGovernedArtifact])
+    (:primary-key :enlisted-admin-support/entityId)
+    (:required [:enlisted-admin-support/entityId :enlisted-admin-support/actionType :enlisted-admin-support/actorId :enlisted-admin-support/occurredAt :enlisted-admin-support/decisionOutcome :enlisted-admin-support/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only immutable record in the audit ledger capturing every governed action."))
+
+  (relation :enlisted-admin-support/memberTrainingEnrollment
+    (:from :enlisted-admin-support/EnlistedMember)
+    (:to :enlisted-admin-support/TrainingSchedule)
+    (:foreign-key :enlisted-admin-support/entityId))
+
+  (relation :enlisted-admin-support/memberReadinessReport
+    (:from :enlisted-admin-support/EnlistedMember)
+    (:to :enlisted-admin-support/ReadinessReport)
+    (:foreign-key :enlisted-admin-support/entityId))
+
+  (relation :enlisted-admin-support/memberCorrespondence
+    (:from :enlisted-admin-support/EnlistedMember)
+    (:to :enlisted-admin-support/CorrespondenceRecord)
+    (:foreign-key :enlisted-admin-support/entityId))
+
+  (relation :enlisted-admin-support/memberLeaveRequest
+    (:from :enlisted-admin-support/EnlistedMember)
+    (:to :enlisted-admin-support/LeaveRequest)
+    (:foreign-key :enlisted-admin-support/entityId))
+
+  (relation :enlisted-admin-support/actionAuditTrail
+    (:from :enlisted-admin-support/CorrespondenceRecord)
+    (:to :enlisted-admin-support/AuditLedgerEntry)
+    (:foreign-key :enlisted-admin-support/entityId))
+
+  (action :enlisted-admin-support/register-enlisted-member
+    (:target :enlisted-admin-support/EnlistedMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new enlisted member into the administrative support system with identity verification."))
+
+  (action :enlisted-admin-support/enroll-training-course
+    (:target :enlisted-admin-support/TrainingSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enrolls an enlisted member into a training schedule subject to capacity and governor approval."))
+
+  (action :enlisted-admin-support/file-readiness-report
+    (:target :enlisted-admin-support/ReadinessReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates an administrative readiness report for an enlisted member."))
+
+  (action :enlisted-admin-support/draft-correspondence
+    (:target :enlisted-admin-support/CorrespondenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Drafts administrative correspondence for governor review before filing."))
+
+  (action :enlisted-admin-support/submit-leave-request
+    (:target :enlisted-admin-support/LeaveRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Intakes a leave request from an enlisted member and routes it through the governor decision pipeline."))
+
+  (action :enlisted-admin-support/append-audit-entry
+    (:target :enlisted-admin-support/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording a governed action outcome."))
+
+)
