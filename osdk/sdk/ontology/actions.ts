@@ -1,6 +1,3 @@
-export { appendAuditEntry } from './actions/appendAuditEntry.js';
-export { draftCorrespondence } from './actions/draftCorrespondence.js';
-export { enrollTrainingCourse } from './actions/enrollTrainingCourse.js';
-export { fileReadinessReport } from './actions/fileReadinessReport.js';
-export { registerEnlistedMember } from './actions/registerEnlistedMember.js';
-export { submitLeaveRequest } from './actions/submitLeaveRequest.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
